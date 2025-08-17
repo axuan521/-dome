@@ -1,0 +1,23 @@
+目录结构
+distributed-demo/
+├── docker-compose.yml      # 一键启动所有中间件
+├── nginx/                  # 反向代理 + 静态页面
+│   └── default.conf
+├── spring-boot-demo/       # 生产 & 消费 Kafka 的 REST 服务
+│   ├── src/...
+│   └── pom.xml
+1
+docker-compose.yml
+把下面内容保存为 distributed-demo/docker-compose.yml，然后在 demo 根目录执行 docker-compose up -d
+2
+cd distributed-demo
+docker-compose up -d
+② 启动 Spring Boot（本地 IDE 或 mvn spring-boot:run）
+③ 打开浏览器：
+• 发消息：http://localhost/kafka/send?msg=helloKafka
+• 查看已消费总数：http://localhost/redis/count
+④ 实时观察日志，Spring Boot 控制台会打印消费日志，Redis 中的计数器实时累加。
+到此，你已经拥有了一个「最小可运行学习环境」：
+• Kafka 生产/消费、Zookeeper 选主、Redis 高速计数、Nginx 反向代理全部串联。
+• 你可以随意修改 Spring Boot 代码，体验批量发送、异步回调、并发消费等优化手段；
+• 通过 docker stats / jconsole / kafka-consumer-groups.sh 等工具做性能基准测试与调优实验。
